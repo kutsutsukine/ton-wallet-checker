@@ -1,0 +1,17 @@
+{
+  "name": "tonwallet",
+  "version": "1.0.0",
+  "description": "Offline TON wallet balance checker with token holdings and risk flags",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "ton-wallet": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "node --experimental-strip-types --check src/index.ts",
+    "test": "node --experimental-strip-types --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
