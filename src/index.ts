@@ -9,3 +9,14 @@ const USAGE = [
   "No network access is performed.",
 ].join("\n");
 
+const LEVEL_ORDER: Record<string, number> = { low: 0, medium: 1, high: 2 };
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function asNumber(value: unknown, field: string): number {
+  if (typeof value !== "number" || !Number.isFinite(value)) {
+    throw new Error("field " + field + " must be a finite number");
+  }
+  return value;
