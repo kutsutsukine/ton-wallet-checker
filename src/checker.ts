@@ -9,3 +9,13 @@ const SEVERITY_WEIGHT: Record<RiskFlag["severity"], number> = {
 const DORMANT_DAYS = 180;
 const DUST_USD = 0.01;
 const LARGE_BALANCE_USD = 100000;
+const HIGH_RISK_SCORE = 60;
+const MEDIUM_RISK_SCORE = 25;
+
+export function roundUsd(value: number): number {
+  return Math.round(value * 100) / 100;
+}
+
+export function holdingValueUsd(holding: TokenHolding): number {
+  return holding.balance * holding.usdPrice;
+}
