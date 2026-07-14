@@ -20,3 +20,14 @@ function asNumber(value: unknown, field: string): number {
     throw new Error("field " + field + " must be a finite number");
   }
   return value;
+}
+
+function asString(value: unknown, field: string, fallback?: string): string {
+  if (value === undefined && fallback !== undefined) {
+    return fallback;
+  }
+  if (typeof value !== "string") {
+    throw new Error("field " + field + " must be a string");
+  }
+  return value;
+}
