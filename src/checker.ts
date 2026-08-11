@@ -19,3 +19,14 @@ export function roundUsd(value: number): number {
 export function holdingValueUsd(holding: TokenHolding): number {
   return holding.balance * holding.usdPrice;
 }
+
+export function holdingsValueUsd(holdings: TokenHolding[]): number {
+  let total = 0;
+  for (const holding of holdings) {
+    total += holdingValueUsd(holding);
+  }
+  return roundUsd(total);
+}
+
+export function evaluateRisks(snapshot: WalletSnapshot): RiskFlag[] {
+  const risks: RiskFlag[] = [];
