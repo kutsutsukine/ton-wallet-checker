@@ -31,3 +31,14 @@ function asString(value: unknown, field: string, fallback?: string): string {
   }
   return value;
 }
+
+function parseSnapshot(raw: unknown, index: number): WalletSnapshot {
+  if (!isRecord(raw)) {
+    throw new Error("snapshot " + index + " must be an object");
+  }
+  const holdingsRaw = raw.holdings === undefined ? [] : raw.holdings;
+  if (!Array.isArray(holdingsRaw)) {
+    throw new Error("snapshot " + index + ": holdings must be an array");
+  }
+  const holdings = holdingsRaw.map((entry, position) => {
+    if (!isRecord(entry)) {
