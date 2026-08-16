@@ -22,3 +22,15 @@ export interface RiskFlag {
   code: string;
   severity: "low" | "medium" | "high";
   detail: string;
+}
+
+export interface WalletReport {
+  address: string;
+  label: string;
+  chain: string;
+  nativeBalance: number;
+  nativeValueUsd: number;
+  holdings: TokenHolding[];
+  holdingsValueUsd: number;
+  totalValueUsd: number;
+  tokenCount: number;
