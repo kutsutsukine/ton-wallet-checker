@@ -20,3 +20,14 @@ The preview shows a scan of three wallets: the native balance, the summed value 
 
 ## Features
 
+- Multi-chain balance scan over a local snapshot file, with TON as the default chain.
+- Token holdings valuation: each holding is priced and summed into a portfolio total.
+- Risk flags with severity levels for sanctioned, drainer and phishing feeds, mixer and exchange clusters, unverified assets, dust holdings, dormant addresses, inbound-only balances and oversized balances.
+- Deterministic risk score from 0 to 100 mapped to low, medium and high bands.
+- Filtering with `--min-risk` and machine-readable output with `--json`.
+- Zero third-party dependencies, no network calls, MIT licensed.
+
+## Getting Started
+
+1. Download the archive for your platform from the table above and unpack it.
+2. Run the executable with a snapshot file as the positional argument.
