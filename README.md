@@ -31,3 +31,14 @@ The preview shows a scan of three wallets: the native balance, the summed value 
 
 1. Download the archive for your platform from the table above and unpack it.
 2. Run the executable with a snapshot file as the positional argument.
+3. Read the report, or pipe the JSON form into another script.
+
+```
+ton-wallet-checker wallets.json
+ton-wallet-checker wallets.json --min-risk medium
+ton-wallet-checker wallets.json --json
+```
+
+A snapshot is a JSON array of objects with `address`, `label`, `chain`, `nativeBalance`, `nativeUsdPrice`, `holdings`, `outgoingCount`, `firstActivityDays`, `lastActivityDays` and `flags`. Each holding carries `symbol`, `balance`, `usdPrice` and `verified`.
+
+## Screenshots
