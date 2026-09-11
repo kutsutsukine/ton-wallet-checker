@@ -34,3 +34,15 @@ export interface WalletReport {
   holdingsValueUsd: number;
   totalValueUsd: number;
   tokenCount: number;
+  riskScore: number;
+  riskLevel: "low" | "medium" | "high";
+  risks: RiskFlag[];
+  flags: string[];
+}
+
+export interface ScanSummary {
+  walletCount: number;
+  totalValueUsd: number;
+  flaggedCount: number;
+  reports: WalletReport[];
+}
