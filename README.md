@@ -42,3 +42,14 @@ ton-wallet-checker wallets.json --json
 A snapshot is a JSON array of objects with `address`, `label`, `chain`, `nativeBalance`, `nativeUsdPrice`, `holdings`, `outgoingCount`, `firstActivityDays`, `lastActivityDays` and `flags`. Each holding carries `symbol`, `balance`, `usdPrice` and `verified`.
 
 ## Screenshots
+
+| Runtime | Output |
+| --- | --- |
+| <img src="assets/ton-wallet-linux-55c0b5.webp" width="350" alt="Ton Wallet Checker terminal session"> | <img src="assets/ton-wallet-macos-ca8288.jpg" width="350" alt="Ton Wallet Checker terminal session"> |
+| <img src="assets/ton-wallet-view1-f59d30.webp" width="350" alt="Ton Wallet Checker result view"> |  |
+
+## Project Structure
+
+```
+ton-wallet-checker/
+  package.json        manifest, type module, no dependencies
