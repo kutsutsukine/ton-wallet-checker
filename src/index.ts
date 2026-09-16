@@ -42,3 +42,14 @@ function parseSnapshot(raw: unknown, index: number): WalletSnapshot {
   }
   const holdings = holdingsRaw.map((entry, position) => {
     if (!isRecord(entry)) {
+      throw new Error("snapshot " + index + ": holding " + position + " must be an object");
+    }
+    return {
+      symbol: asString(entry.symbol, "holdings.symbol"),
+      balance: asNumber(entry.balance, "holdings.balance"),
+      usdPrice: asNumber(entry.usdPrice, "holdings.usdPrice"),
+      verified: entry.verified === undefined ? true : entry.verified === true,
+    };
+  });
+  const flagsRaw = raw.flags === undefined ? [] : raw.flags;
+  if (!Array.isArray(flagsRaw)) {
