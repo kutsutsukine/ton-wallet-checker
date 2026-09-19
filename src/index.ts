@@ -53,3 +53,14 @@ function parseSnapshot(raw: unknown, index: number): WalletSnapshot {
   });
   const flagsRaw = raw.flags === undefined ? [] : raw.flags;
   if (!Array.isArray(flagsRaw)) {
+    throw new Error("snapshot " + index + ": flags must be an array");
+  }
+  const flags = flagsRaw.map((flag, position) => asString(flag, "flags[" + position + "]"));
+
+  return {
+    address: asString(raw.address, "address"),
+    label: asString(raw.label, "label", ""),
+    chain: asString(raw.chain, "chain", "ton"),
+    nativeBalance: asNumber(raw.nativeBalance, "nativeBalance"),
+    nativeUsdPrice: asNumber(raw.nativeUsdPrice, "nativeUsdPrice"),
+    holdings,
