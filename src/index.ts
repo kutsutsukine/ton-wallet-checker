@@ -64,3 +64,15 @@ function parseSnapshot(raw: unknown, index: number): WalletSnapshot {
     nativeBalance: asNumber(raw.nativeBalance, "nativeBalance"),
     nativeUsdPrice: asNumber(raw.nativeUsdPrice, "nativeUsdPrice"),
     holdings,
+    outgoingCount: raw.outgoingCount === undefined ? 0 : asNumber(raw.outgoingCount, "outgoingCount"),
+    firstActivityDays: raw.firstActivityDays === undefined ? 0 : asNumber(raw.firstActivityDays, "firstActivityDays"),
+    lastActivityDays: raw.lastActivityDays === undefined ? 0 : asNumber(raw.lastActivityDays, "lastActivityDays"),
+    flags,
+  };
+}
+
+function parseSnapshots(text: string): WalletSnapshot[] {
+  const parsed: unknown = JSON.parse(text);
+  if (!Array.isArray(parsed)) {
+    throw new Error("snapshot file must contain a JSON array");
+  }
