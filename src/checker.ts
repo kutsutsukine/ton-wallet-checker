@@ -30,3 +30,14 @@ export function holdingsValueUsd(holdings: TokenHolding[]): number {
 
 export function evaluateRisks(snapshot: WalletSnapshot): RiskFlag[] {
   const risks: RiskFlag[] = [];
+  const nativeValue = snapshot.nativeBalance * snapshot.nativeUsdPrice;
+
+  for (const raw of snapshot.flags) {
+    const code = raw.trim().toLowerCase();
+    if (code.length === 0) {
+      continue;
+    }
+    if (code === "sanctioned" || code === "drainer" || code === "phishing") {
+      risks.push({ code, severity: "high", detail: "External feed marks this address as " + code });
+    } else if (code === "mixer" || code === "exchange") {
+      risks.push({ code, severity: "medium", detail: "Address is associated with a " + code + " cluster" });
