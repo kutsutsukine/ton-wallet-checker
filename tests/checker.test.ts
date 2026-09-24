@@ -16,3 +16,12 @@ function sample(overrides: Partial<WalletSnapshot> = {}): WalletSnapshot {
     ],
     outgoingCount: 3,
     firstActivityDays: 420,
+    lastActivityDays: 12,
+    flags: [],
+    ...overrides,
+  };
+}
+
+test("values native balance and token holdings", () => {
+  const report = checkWallet(sample());
+  assert.equal(report.nativeValueUsd, 650.7);
