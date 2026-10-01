@@ -25,3 +25,13 @@ function sample(overrides: Partial<WalletSnapshot> = {}): WalletSnapshot {
 test("values native balance and token holdings", () => {
   const report = checkWallet(sample());
   assert.equal(report.nativeValueUsd, 650.7);
+  assert.equal(report.holdingsValueUsd, 1000);
+  assert.equal(report.totalValueUsd, 1650.7);
+  assert.equal(report.tokenCount, 2);
+  assert.equal(holdingsValueUsd(sample().holdings), 1000);
+  assert.equal(formatUsd(report.totalValueUsd), "$1,650.70");
+});
+
+test("raises risk score for flagged and dormant wallets", () => {
+  const clean = checkWallet(sample());
+  assert.equal(clean.riskLevel, "low");
