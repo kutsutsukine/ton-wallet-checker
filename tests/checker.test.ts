@@ -35,3 +35,12 @@ test("values native balance and token holdings", () => {
 test("raises risk score for flagged and dormant wallets", () => {
   const clean = checkWallet(sample());
   assert.equal(clean.riskLevel, "low");
+  assert.equal(clean.riskScore, 20);
+  assert.deepEqual(
+    clean.risks.map((risk) => risk.code),
+    ["unverified-asset", "dust-holding"],
+  );
+
+  const risky = checkWallet(
+    sample({
+      flags: ["sanctioned", "mixer"],
