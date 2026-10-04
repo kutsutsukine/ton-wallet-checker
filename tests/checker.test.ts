@@ -44,3 +44,12 @@ test("raises risk score for flagged and dormant wallets", () => {
   const risky = checkWallet(
     sample({
       flags: ["sanctioned", "mixer"],
+      lastActivityDays: 400,
+      outgoingCount: 0,
+      holdings: [{ symbol: "FAKE", balance: 5, usdPrice: 0.5, verified: false }],
+    }),
+  );
+  assert.equal(risky.riskLevel, "high");
+  assert.ok(risky.riskScore >= 60);
+  const codes = risky.risks.map((risk) => risk.code);
+  assert.ok(codes.includes("sanctioned"));
