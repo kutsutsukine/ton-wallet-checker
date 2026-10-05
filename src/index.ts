@@ -76,3 +76,14 @@ function parseSnapshots(text: string): WalletSnapshot[] {
   if (!Array.isArray(parsed)) {
     throw new Error("snapshot file must contain a JSON array");
   }
+  return parsed.map(parseSnapshot);
+}
+
+function parseArgs(argv: string[]): { path: string; json: boolean; minRisk: string } {
+  let path = "";
+  let json = false;
+  let minRisk = "low";
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === "--json") {
+      json = true;
