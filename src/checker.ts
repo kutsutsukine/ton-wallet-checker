@@ -41,3 +41,13 @@ export function evaluateRisks(snapshot: WalletSnapshot): RiskFlag[] {
       risks.push({ code, severity: "high", detail: "External feed marks this address as " + code });
     } else if (code === "mixer" || code === "exchange") {
       risks.push({ code, severity: "medium", detail: "Address is associated with a " + code + " cluster" });
+    } else {
+      risks.push({ code, severity: "low", detail: "Unclassified flag: " + code });
+    }
+  }
+
+  for (const holding of snapshot.holdings) {
+    if (!holding.verified) {
+      risks.push({
+        code: "unverified-asset",
+        severity: "medium",
