@@ -87,3 +87,14 @@ function parseArgs(argv: string[]): { path: string; json: boolean; minRisk: stri
     const arg = argv[i];
     if (arg === "--json") {
       json = true;
+    } else if (arg === "--min-risk") {
+      const next = argv[i + 1];
+      if (next === undefined || LEVEL_ORDER[next] === undefined) {
+        throw new Error("--min-risk expects low, medium or high");
+      }
+      minRisk = next;
+      i += 1;
+    } else if (arg === "--help" || arg === "-h") {
+      process.stdout.write(USAGE + "\n");
+      process.exit(0);
+    } else if (arg.startsWith("--")) {
