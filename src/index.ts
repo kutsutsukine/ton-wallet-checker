@@ -98,3 +98,14 @@ function parseArgs(argv: string[]): { path: string; json: boolean; minRisk: stri
       process.stdout.write(USAGE + "\n");
       process.exit(0);
     } else if (arg.startsWith("--")) {
+      throw new Error("unknown option: " + arg);
+    } else if (path.length === 0) {
+      path = arg;
+    } else {
+      throw new Error("unexpected argument: " + arg);
+    }
+  }
+  if (path.length === 0) {
+    throw new Error("missing snapshot file path");
+  }
+  return { path, json, minRisk };
