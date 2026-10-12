@@ -53,3 +53,12 @@ test("raises risk score for flagged and dormant wallets", () => {
   assert.ok(risky.riskScore >= 60);
   const codes = risky.risks.map((risk) => risk.code);
   assert.ok(codes.includes("sanctioned"));
+  assert.ok(codes.includes("unverified-asset"));
+  assert.ok(codes.includes("dormant"));
+  assert.ok(codes.includes("inbound-only"));
+
+  const summary = scanWallets([sample(), sample({ flags: ["phishing"] })]);
+  assert.equal(summary.walletCount, 2);
+  assert.equal(summary.flaggedCount, 2);
+  assert.equal(summary.totalValueUsd, 3301.4);
+});
