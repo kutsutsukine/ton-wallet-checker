@@ -51,3 +51,14 @@ export function evaluateRisks(snapshot: WalletSnapshot): RiskFlag[] {
       risks.push({
         code: "unverified-asset",
         severity: "medium",
+        detail: "Holding " + holding.symbol + " is not on the verified asset list",
+      });
+    }
+    if (holding.balance > 0 && holdingValueUsd(holding) < DUST_USD) {
+      risks.push({
+        code: "dust-holding",
+        severity: "low",
+        detail: "Holding " + holding.symbol + " carries dust value",
+      });
+    }
+  }
