@@ -53,3 +53,14 @@ A snapshot is a JSON array of objects with `address`, `label`, `chain`, `nativeB
 ```
 ton-wallet-checker/
   package.json        manifest, type module, no dependencies
+  tsconfig.json       strict erasable TypeScript settings
+  src/index.ts        positional CLI: argument parsing, snapshot loading, output
+  src/checker.ts      valuation, risk evaluation, scoring, formatting
+  src/types.ts        snapshot, holding, risk and report interfaces
+  tests/checker.test.ts  unit tests for valuation and risk scoring
+```
+
+Local checks with Node 22 and no installed packages:
+
+```
+node --experimental-strip-types --check src/index.ts
