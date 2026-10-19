@@ -64,3 +64,14 @@ Local checks with Node 22 and no installed packages:
 
 ```
 node --experimental-strip-types --check src/index.ts
+node --experimental-strip-types --test
+```
+
+## Limitations
+
+- The tool is a checker, not a node client: it does not fetch balances itself, so the snapshot file must be produced by your own offline pipeline.
+- USD prices are taken from the snapshot as given; no exchange rate feed is bundled or consulted.
+- Risk flags are heuristic and derived from the labels present in the snapshot, so they are advisory rather than a compliance verdict.
+- Only the fields described above are read; unknown keys are ignored.
+
+Licensed under the MIT License, see [LICENSE](LICENSE).
