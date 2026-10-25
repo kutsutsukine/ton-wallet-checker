@@ -62,3 +62,14 @@ export function evaluateRisks(snapshot: WalletSnapshot): RiskFlag[] {
       });
     }
   }
+
+  if (snapshot.lastActivityDays > DORMANT_DAYS) {
+    risks.push({
+      code: "dormant",
+      severity: "low",
+      detail: "No activity for " + snapshot.lastActivityDays + " days",
+    });
+  }
+
+  if (snapshot.outgoingCount === 0 && nativeValue > 0) {
+    risks.push({
