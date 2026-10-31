@@ -109,3 +109,14 @@ function parseArgs(argv: string[]): { path: string; json: boolean; minRisk: stri
     throw new Error("missing snapshot file path");
   }
   return { path, json, minRisk };
+}
+
+function main(argv: string[]): number {
+  let options: { path: string; json: boolean; minRisk: string };
+  try {
+    options = parseArgs(argv);
+  } catch (error) {
+    process.stderr.write((error as Error).message + "\n" + USAGE + "\n");
+    return 2;
+  }
+
