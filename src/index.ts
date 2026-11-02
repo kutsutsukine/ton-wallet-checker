@@ -120,3 +120,14 @@ function main(argv: string[]): number {
     return 2;
   }
 
+  let snapshots: WalletSnapshot[];
+  try {
+    snapshots = parseSnapshots(readFileSync(options.path, "utf8"));
+  } catch (error) {
+    process.stderr.write("failed to read snapshot: " + (error as Error).message + "\n");
+    return 1;
+  }
+
+  const summary = scanWallets(snapshots);
+  const threshold = LEVEL_ORDER[options.minRisk];
+  const filtered = summary.reports.filter((report) => LEVEL_ORDER[report.riskLevel] >= threshold);
