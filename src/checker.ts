@@ -73,3 +73,13 @@ export function evaluateRisks(snapshot: WalletSnapshot): RiskFlag[] {
 
   if (snapshot.outgoingCount === 0 && nativeValue > 0) {
     risks.push({
+      code: "inbound-only",
+      severity: "low",
+      detail: "Balance arrived but the address never sent funds out",
+    });
+  }
+
+  if (nativeValue >= LARGE_BALANCE_USD) {
+    risks.push({
+      code: "large-balance",
+      severity: "medium",
