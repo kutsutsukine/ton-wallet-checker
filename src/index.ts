@@ -131,3 +131,14 @@ function main(argv: string[]): number {
   const summary = scanWallets(snapshots);
   const threshold = LEVEL_ORDER[options.minRisk];
   const filtered = summary.reports.filter((report) => LEVEL_ORDER[report.riskLevel] >= threshold);
+  const view = { ...summary, reports: filtered, flaggedCount: filtered.filter((r) => r.risks.length > 0).length };
+
+  if (options.json) {
+    process.stdout.write(JSON.stringify(view, null, 2) + "\n");
+  } else {
+    process.stdout.write(formatSummary(view).join("\n") + "\n");
+  }
+  return 0;
+}
+
+process.exitCode = main(process.argv.slice(2));
