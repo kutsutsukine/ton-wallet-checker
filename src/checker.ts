@@ -83,3 +83,14 @@ export function evaluateRisks(snapshot: WalletSnapshot): RiskFlag[] {
     risks.push({
       code: "large-balance",
       severity: "medium",
+      detail: "Native balance exceeds the large-balance threshold",
+    });
+  }
+
+  return risks;
+}
+
+export function riskScore(risks: RiskFlag[]): number {
+  let score = 0;
+  for (const risk of risks) {
+    score += SEVERITY_WEIGHT[risk.severity];
