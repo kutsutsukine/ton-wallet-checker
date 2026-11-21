@@ -94,3 +94,14 @@ export function riskScore(risks: RiskFlag[]): number {
   let score = 0;
   for (const risk of risks) {
     score += SEVERITY_WEIGHT[risk.severity];
+  }
+  return Math.min(100, score);
+}
+
+export function riskLevel(score: number): "low" | "medium" | "high" {
+  if (score >= HIGH_RISK_SCORE) {
+    return "high";
+  }
+  if (score >= MEDIUM_RISK_SCORE) {
+    return "medium";
+  }
