@@ -105,3 +105,14 @@ export function riskLevel(score: number): "low" | "medium" | "high" {
   if (score >= MEDIUM_RISK_SCORE) {
     return "medium";
   }
+  return "low";
+}
+
+export function checkWallet(snapshot: WalletSnapshot): WalletReport {
+  const nativeValueUsd = roundUsd(snapshot.nativeBalance * snapshot.nativeUsdPrice);
+  const tokenValueUsd = holdingsValueUsd(snapshot.holdings);
+  const risks = evaluateRisks(snapshot);
+  const score = riskScore(risks);
+
+  return {
+    address: snapshot.address,
