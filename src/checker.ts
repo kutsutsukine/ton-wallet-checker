@@ -116,3 +116,13 @@ export function checkWallet(snapshot: WalletSnapshot): WalletReport {
 
   return {
     address: snapshot.address,
+    label: snapshot.label,
+    chain: snapshot.chain,
+    nativeBalance: snapshot.nativeBalance,
+    nativeValueUsd,
+    holdings: snapshot.holdings,
+    holdingsValueUsd: tokenValueUsd,
+    totalValueUsd: roundUsd(nativeValueUsd + tokenValueUsd),
+    tokenCount: snapshot.holdings.length,
+    riskScore: score,
+    riskLevel: riskLevel(score),
