@@ -126,3 +126,14 @@ export function checkWallet(snapshot: WalletSnapshot): WalletReport {
     tokenCount: snapshot.holdings.length,
     riskScore: score,
     riskLevel: riskLevel(score),
+    risks,
+    flags: snapshot.flags,
+  };
+}
+
+export function scanWallets(snapshots: WalletSnapshot[]): ScanSummary {
+  const reports = snapshots.map(checkWallet);
+  let totalValueUsd = 0;
+  let flaggedCount = 0;
+  for (const report of reports) {
+    totalValueUsd += report.totalValueUsd;
