@@ -137,3 +137,14 @@ export function scanWallets(snapshots: WalletSnapshot[]): ScanSummary {
   let flaggedCount = 0;
   for (const report of reports) {
     totalValueUsd += report.totalValueUsd;
+    if (report.risks.length > 0) {
+      flaggedCount += 1;
+    }
+  }
+  return {
+    walletCount: reports.length,
+    totalValueUsd: roundUsd(totalValueUsd),
+    flaggedCount,
+    reports,
+  };
+}
