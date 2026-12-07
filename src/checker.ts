@@ -148,3 +148,13 @@ export function scanWallets(snapshots: WalletSnapshot[]): ScanSummary {
     reports,
   };
 }
+
+export function formatUsd(value: number): string {
+  const negative = value < 0;
+  const fixed = Math.abs(value).toFixed(2);
+  const parts = fixed.split(".");
+  const whole = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return (negative ? "-$" : "$") + whole + "." + parts[1];
+}
+
+export function formatReport(report: WalletReport): string[] {
