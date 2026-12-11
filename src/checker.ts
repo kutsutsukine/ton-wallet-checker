@@ -158,3 +158,14 @@ export function formatUsd(value: number): string {
 }
 
 export function formatReport(report: WalletReport): string[] {
+  const lines: string[] = [];
+  const title = report.label.length > 0 ? report.label : "wallet";
+  lines.push(title + " [" + report.chain + "] " + report.address);
+  lines.push(
+    "  native: " +
+      report.nativeBalance +
+      " (" +
+      formatUsd(report.nativeValueUsd) +
+      "), holdings: " +
+      report.tokenCount +
+      " (" +
