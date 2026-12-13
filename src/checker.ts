@@ -169,3 +169,14 @@ export function formatReport(report: WalletReport): string[] {
       "), holdings: " +
       report.tokenCount +
       " (" +
+      formatUsd(report.holdingsValueUsd) +
+      ")",
+  );
+  lines.push("  total: " + formatUsd(report.totalValueUsd));
+  lines.push("  risk: " + report.riskLevel + " (" + report.riskScore + "/100)");
+  if (report.risks.length === 0) {
+    lines.push("  flags: none");
+  } else {
+    for (const risk of report.risks) {
+      lines.push("  flag: [" + risk.severity + "] " + risk.code + " - " + risk.detail);
+    }
