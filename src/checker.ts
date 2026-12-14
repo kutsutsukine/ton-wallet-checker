@@ -180,3 +180,13 @@ export function formatReport(report: WalletReport): string[] {
     for (const risk of report.risks) {
       lines.push("  flag: [" + risk.severity + "] " + risk.code + " - " + risk.detail);
     }
+  }
+  return lines;
+}
+
+export function formatSummary(summary: ScanSummary): string[] {
+  const lines: string[] = [];
+  lines.push(
+    "wallets: " +
+      summary.walletCount +
+      ", flagged: " +
