@@ -190,3 +190,14 @@ export function formatSummary(summary: ScanSummary): string[] {
     "wallets: " +
       summary.walletCount +
       ", flagged: " +
+      summary.flaggedCount +
+      ", total: " +
+      formatUsd(summary.totalValueUsd),
+  );
+  for (const report of summary.reports) {
+    for (const line of formatReport(report)) {
+      lines.push(line);
+    }
+  }
+  return lines;
+}
